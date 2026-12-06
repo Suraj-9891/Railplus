@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Mail,
   Headphones,
+  Phone,
 } from 'lucide-react';
 import {
   FaFacebookF,
@@ -14,6 +15,7 @@ import {
   FaXTwitter,
   FaLinkedinIn,
   FaYoutube,
+  FaGithub,
 } from 'react-icons/fa6';
 
 export function Footer() {
@@ -26,7 +28,9 @@ export function Footer() {
     },
     {
       name: 'Instagram',
-      href: import.meta.env.VITE_SOCIAL_INSTAGRAM || 'https://instagram.com',
+      href:
+        import.meta.env.VITE_SOCIAL_INSTAGRAM ||
+        'https://www.instagram.com/surajstm_01?exln=NHQxeWxqNmc3cjVj',
       icon: FaInstagram,
       hoverClass: 'hover:border-pink-500/60 hover:bg-pink-600/20 hover:text-pink-400',
     },
@@ -38,9 +42,17 @@ export function Footer() {
     },
     {
       name: 'LinkedIn',
-      href: import.meta.env.VITE_SOCIAL_LINKEDIN || 'https://linkedin.com',
+      href:
+        import.meta.env.VITE_SOCIAL_LINKEDIN ||
+        'https://www.linkedin.com/in/suraj-kumar-905827293/',
       icon: FaLinkedinIn,
       hoverClass: 'hover:border-sky-500/60 hover:bg-sky-600/20 hover:text-sky-400',
+    },
+    {
+      name: 'GitHub',
+      href: import.meta.env.VITE_SOCIAL_GITHUB || 'https://github.com/Suraj-9891',
+      icon: FaGithub,
+      hoverClass: 'hover:border-slate-400/60 hover:bg-slate-600/25 hover:text-white',
     },
     {
       name: 'YouTube',
@@ -225,12 +237,19 @@ export function Footer() {
               >
                 <Mail className="h-3.5 w-3.5 text-cyanx-400" /> Support Desk Available 24/7
               </Link>
+              <a
+                href="tel:+918210601978"
+                className="flex items-center gap-1.5 text-slate-300 hover:text-cyanx-300 transition-colors font-mono"
+              >
+                <Phone className="h-3.5 w-3.5 text-emerald-400" /> +91 8210601978
+              </a>
             </div>
           </div>
         </div>
 
         <div className="border-t border-slate-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} RailPulse Tatkal Platform. Independent Railway Assistance Service.</p>
+          <p className="font-semibold text-cyanx-400">Made By Mr. Suraj Kumar</p>
           <p>Not affiliated with IRCTC or CRIS. Never guarantees Tatkal confirmation.</p>
         </div>
       </div>

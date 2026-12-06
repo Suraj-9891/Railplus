@@ -6,7 +6,7 @@ export function FloatingActionWidgets() {
   const [showTop, setShowTop] = useState(false);
   const [atBottom, setAtBottom] = useState(false);
 
-  const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '919876543210').replace(/\D/g, '');
+  const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '918210601978').replace(/\D/g, '');
   const whatsappText = encodeURIComponent(
     import.meta.env.VITE_WHATSAPP_MESSAGE ||
       'Hello RailPulse Support, I need assistance with railway Tatkal booking.'

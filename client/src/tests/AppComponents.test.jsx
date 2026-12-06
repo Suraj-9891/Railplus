@@ -159,13 +159,19 @@ describe('Frontend Core Components & Auth Guards', () => {
     );
 
     expect(screen.getByRole('link', { name: /follow railpulse on facebook/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /follow railpulse on instagram/i })).toBeInTheDocument();
+    const igLink = screen.getByRole('link', { name: /follow railpulse on instagram/i });
+    expect(igLink.getAttribute('href')).toContain('surajstm_01');
     expect(screen.getByRole('link', { name: /follow railpulse on x \(twitter\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /follow railpulse on linkedin/i })).toBeInTheDocument();
+    const liLink = screen.getByRole('link', { name: /follow railpulse on linkedin/i });
+    expect(liLink.getAttribute('href')).toContain('suraj-kumar-905827293');
+    const ghLink = screen.getByRole('link', { name: /follow railpulse on github/i });
+    expect(ghLink.getAttribute('href')).toBe('https://github.com/Suraj-9891');
     expect(screen.getByRole('link', { name: /follow railpulse on youtube/i })).toBeInTheDocument();
+    expect(screen.getByText(/made by mr\. suraj kumar/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /\+91 8210601978/i })).toHaveAttribute('href', 'tel:+918210601978');
 
     const waLink = screen.getByRole('link', { name: /chat on whatsapp/i });
-    expect(waLink.getAttribute('href')).toContain('https://wa.me/');
+    expect(waLink.getAttribute('href')).toContain('https://wa.me/918210601978');
 
     fireEvent.click(screen.getByRole('button', { name: /scroll to top/i }));
     fireEvent.click(screen.getByRole('button', { name: /scroll to bottom/i }));
