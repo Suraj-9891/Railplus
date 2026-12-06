@@ -16,9 +16,12 @@ import {
   FaLinkedinIn,
   FaYoutube,
   FaGithub,
+  FaWhatsapp,
 } from 'react-icons/fa6';
+import { getWhatsAppSupport } from '../utils/whatsapp';
 
 export function Footer() {
+  const { display: whatsappDisplay, telHref, waUrl } = getWhatsAppSupport();
   const socialLinks = [
     {
       name: 'Facebook',
@@ -238,10 +241,18 @@ export function Footer() {
                 <Mail className="h-3.5 w-3.5 text-cyanx-400" /> Support Desk Available 24/7
               </Link>
               <a
-                href="tel:+918210601978"
+                href={telHref}
                 className="flex items-center gap-1.5 text-slate-300 hover:text-cyanx-300 transition-colors font-mono"
               >
-                <Phone className="h-3.5 w-3.5 text-emerald-400" /> +91 8210601978
+                <Phone className="h-3.5 w-3.5 text-emerald-400" /> {whatsappDisplay}
+              </a>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 font-semibold text-[#25D366] hover:text-emerald-300 transition-colors"
+              >
+                <FaWhatsapp className="h-3.5 w-3.5 shrink-0" /> WhatsApp Support ({whatsappDisplay})
               </a>
             </div>
           </div>

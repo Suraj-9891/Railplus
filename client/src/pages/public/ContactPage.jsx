@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Send, LifeBuoy } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import toast from 'react-hot-toast';
 import { api, extractApiError } from '../../services/api';
 import { PageTransition } from '../../components/motion/MotionPrimitives';
+import { getWhatsAppSupport } from '../../utils/whatsapp';
 
 export function ContactPage() {
   const { user } = useSelector((s) => s.auth);
@@ -35,14 +37,25 @@ export function ContactPage() {
 
   return (
     <PageTransition className="mx-auto max-w-3xl px-4 py-12 space-y-6">
-      <div className="space-y-2">
-        <span className="section-pill">
-          <LifeBuoy className="h-3.5 w-3.5" /> 24/7 Passenger Support
-        </span>
-        <h1 className="font-display text-3xl font-bold text-navy-900 dark:text-white">Contact Support</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          Need help with a booking, PNR discrepancy, or refund? Create a tracked support ticket below.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="space-y-2">
+          <span className="section-pill">
+            <LifeBuoy className="h-3.5 w-3.5" /> 24/7 Passenger Support
+          </span>
+          <h1 className="font-display text-3xl font-bold text-navy-900 dark:text-white">Contact Support</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Need help with a booking, PNR discrepancy, or refund? Create a tracked support ticket below.
+          </p>
+        </div>
+        <a
+          href={getWhatsAppSupport().waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-600/25 hover:bg-[#20bd5a] transition"
+        >
+          <FaWhatsapp className="h-4 w-4" />
+          WhatsApp Support ({getWhatsAppSupport().display})
+        </a>
       </div>
 
       {createdTicket && (

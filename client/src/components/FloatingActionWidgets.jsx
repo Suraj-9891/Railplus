@@ -1,17 +1,13 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp, ArrowDown } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa6';
+import { getWhatsAppSupport } from '../utils/whatsapp';
 
 export function FloatingActionWidgets() {
   const [showTop, setShowTop] = useState(false);
   const [atBottom, setAtBottom] = useState(false);
 
-  const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '918210601978').replace(/\D/g, '');
-  const whatsappText = encodeURIComponent(
-    import.meta.env.VITE_WHATSAPP_MESSAGE ||
-      'Hello RailPulse Support, I need assistance with railway Tatkal booking.'
-  );
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
+  const { display: whatsappDisplay, waUrl: whatsappUrl } = getWhatsAppSupport();
 
   useEffect(() => {
     const onScroll = () => {
@@ -74,14 +70,14 @@ export function FloatingActionWidgets() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        title="Chat with RailPulse Support on WhatsApp"
+        aria-label={`Chat on WhatsApp (${whatsappDisplay})`}
+        title={`Chat with RailPulse Support on WhatsApp (${whatsappDisplay})`}
         className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-emerald-600/30 transition-transform hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-emerald-400"
       >
         <span className="pointer-events-none absolute inset-0 rounded-full bg-[#25D366]/40 animate-ping opacity-40" />
         <FaWhatsapp className="relative h-6 w-6" />
         <span className="pointer-events-none absolute right-14 hidden whitespace-nowrap rounded-lg bg-navy-900 px-2.5 py-1 text-xs font-semibold text-white shadow-lg sm:group-hover:block">
-          WhatsApp Support
+          WhatsApp Support ({whatsappDisplay})
         </span>
       </a>
     </div>

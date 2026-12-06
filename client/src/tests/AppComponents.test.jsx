@@ -168,7 +168,11 @@ describe('Frontend Core Components & Auth Guards', () => {
     expect(ghLink.getAttribute('href')).toBe('https://github.com/Suraj-9891');
     expect(screen.getByRole('link', { name: /follow railpulse on youtube/i })).toBeInTheDocument();
     expect(screen.getByText(/made by mr\. suraj kumar/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /\+91 8210601978/i })).toHaveAttribute('href', 'tel:+918210601978');
+    expect(screen.getByRole('link', { name: /^\+91 8210601978$/i })).toHaveAttribute('href', 'tel:+918210601978');
+    expect(screen.getByRole('link', { name: /^whatsapp support \(\+91 8210601978\)$/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('https://wa.me/918210601978')
+    );
 
     const waLink = screen.getByRole('link', { name: /chat on whatsapp/i });
     expect(waLink.getAttribute('href')).toContain('https://wa.me/918210601978');
