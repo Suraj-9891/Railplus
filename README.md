@@ -108,8 +108,8 @@ npm run test:e2e
 ### 2. Deploy Frontend on Vercel (`https://vercel.com`)
 1. Import `Suraj-9891/Railplus` with **Root Directory**: `./` (`vercel.json` builds `client/dist`).
 2. Add Environment Variables in Vercel:
-   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api/v1`
-   - `VITE_SOCKET_URL=https://<your-render-service>.onrender.com`
+   - `VITE_API_BASE_URL=/api/v1` (uses the same-origin `/api/:path*` rewrite in `vercel.json` to Render)
+   - `VITE_SOCKET_URL=https://railplus.onrender.com`
    - `VITE_RAZORPAY_KEY_ID`, `VITE_FIREBASE_*`, `VITE_VAPID_PUBLIC_KEY`, `VITE_WHATSAPP_NUMBER`, `VITE_SOCIAL_*`
 3. Deploy and copy your live Vercel URL (`https://<your-app>.vercel.app`).
 
