@@ -3,7 +3,7 @@ services:
     name: railpulse-tatkal-api
     env: node
     rootDir: server
-    buildCommand: npm ci --omit=dev
+    buildCommand: npm install --omit=dev --no-audit --no-fund
     startCommand: npm start
     healthCheckPath: /api/v1/health
     envVars:
