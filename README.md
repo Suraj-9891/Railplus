@@ -86,10 +86,38 @@ npm run test:e2e
 
 ---
 
-## Production Deployment & Database Backup Strategy
-- **Frontend (Vercel)**: Configured via `vercel.json` (`client/dist`, SPA rewrite). Set `VITE_API_BASE_URL`, `VITE_SOCKET_URL`, and `VITE_RAZORPAY_KEY_ID`.
-- **Backend (Render / Railway / AWS)**: Configured via `render.yaml` and `server/Dockerfile`. Set `NODE_ENV=production`, `COOKIE_SECURE=true`, `BOOKING_PROVIDER_MODE=authorized_partner`, and all production secrets.
-- **Database Backup Strategy**: Enable MongoDB Atlas Continuous Cloud Backups (point-in-time recovery + daily automated snapshots retained for 35 days) and Redis Cloud automated daily RDB snapshots.
+## Production Deployment (Backend on Render + Frontend on Vercel)
+
+### 1. Deploy Backend on Render (`https://dashboard.render.com`)
+1. Click **New → Blueprint** (uses `render.yaml`) or **New → Web Service** connected to `Suraj-9891/Railplus`.
+   - **Root Directory**: `server`
+   - **Build Command**: `npm ci --omit=dev`
+   - **Start Command**: `npm start`
+   - **Health Check Path**: `/api/v1/health`
+2. Set required Environment Variables in Render:
+   - `NODE_ENV=production`
+   - `MONGODB_URI` (MongoDB Atlas URI — allow Network Access `0.0.0.0/0` in Atlas)
+   - `REDIS_URL` (`redis://default:...@host:port` without `redis-cli -u `)
+   - `JWT_ACCESS_SECRET` & `JWT_REFRESH_SECRET` (32+ random chars)
+   - `PII_ENCRYPTION_KEY` (64 hex chars: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`)
+   - `COOKIE_SECURE=true` and `COOKIE_SAME_SITE=none`
+   - `BOOKING_PROVIDER_MODE=sandbox` (switch to `authorized_partner` when using live IRCTC PSP + Razorpay credentials)
+   - `RAILKIT_API_KEY`, plus optional `RAZORPAY_*`, `EMAIL_*`, `CLOUDINARY_*`, `FIREBASE_*`, `VAPID_*`
+   - Set `CLIENT_URL` once Vercel deploys (Step 2 below).
+
+### 2. Deploy Frontend on Vercel (`https://vercel.com`)
+1. Import `Suraj-9891/Railplus` with **Root Directory**: `./` (`vercel.json` builds `client/dist`).
+2. Add Environment Variables in Vercel:
+   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api/v1`
+   - `VITE_SOCKET_URL=https://<your-render-service>.onrender.com`
+   - `VITE_RAZORPAY_KEY_ID`, `VITE_FIREBASE_*`, `VITE_VAPID_PUBLIC_KEY`, `VITE_WHATSAPP_NUMBER`, `VITE_SOCIAL_*`
+3. Deploy and copy your live Vercel URL (`https://<your-app>.vercel.app`).
+
+### 3. Connect & Verify
+1. Set `CLIENT_URL=https://<your-app>.vercel.app` in **Render → Environment** and redeploy.
+2. Add `<your-app>.vercel.app` to **Firebase Console → Authentication → Settings → Authorized domains** for Google Sign-In.
+3. Verify `https://<your-render-service>.onrender.com/api/v1/health/deep` returns `mongodb: "connected"` and `redis: "connected"`.
+4. **Database Backup Strategy**: Enable MongoDB Atlas Cloud Backups and Redis Cloud daily RDB snapshots.
 
 ---
 

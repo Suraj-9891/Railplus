@@ -26,8 +26,12 @@ export const createApp = () => {
   app.use(
     cors({
       origin: (origin, callback) => {
-        const allowed = env.clientUrl.split(',').map((s) => s.trim());
-        if (!origin || allowed.includes(origin)) return callback(null, true);
+        const allowed = env.clientUrl
+          .split(',')
+          .map((s) => s.trim().replace(/\/+$/, ''))
+          .filter(Boolean);
+        const normalizedOrigin = origin ? origin.replace(/\/+$/, '') : '';
+        if (!origin || allowed.includes(normalizedOrigin)) return callback(null, true);
         return callback(new Error('CORS origin not allowed'));
       },
       credentials: true,

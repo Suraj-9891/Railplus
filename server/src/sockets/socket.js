@@ -11,7 +11,10 @@ let ioInstance = null;
 export const initSocketIO = (httpServer) => {
   ioInstance = new Server(httpServer, {
     cors: {
-      origin: env.clientUrl.split(',').map((s) => s.trim()),
+      origin: env.clientUrl
+        .split(',')
+        .map((s) => s.trim().replace(/\/+$/, ''))
+        .filter(Boolean),
       credentials: true,
     },
   });
