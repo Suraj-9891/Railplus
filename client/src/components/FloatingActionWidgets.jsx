@@ -7,7 +7,7 @@ export function FloatingActionWidgets() {
   const [showTop, setShowTop] = useState(false);
   const [atBottom, setAtBottom] = useState(false);
 
-  const { display: whatsappDisplay, waUrl: whatsappUrl } = getWhatsAppSupport();
+  const { waUrl: whatsappUrl } = getWhatsAppSupport();
 
   useEffect(() => {
     const onScroll = () => {
@@ -70,14 +70,14 @@ export function FloatingActionWidgets() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Chat on WhatsApp (${whatsappDisplay})`}
-        title={`Chat with RailPulse Support on WhatsApp (${whatsappDisplay})`}
+        aria-label="Chat on WhatsApp"
+        title="Chat with RailPulse Support on WhatsApp"
         className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-emerald-600/30 transition-transform hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-emerald-400"
       >
         <span className="pointer-events-none absolute inset-0 rounded-full bg-[#25D366]/40 animate-ping opacity-40" />
         <FaWhatsapp className="relative h-6 w-6" />
         <span className="pointer-events-none absolute right-14 hidden whitespace-nowrap rounded-lg bg-navy-900 px-2.5 py-1 text-xs font-semibold text-white shadow-lg sm:group-hover:block">
-          WhatsApp Support ({whatsappDisplay})
+          WhatsApp Support
         </span>
       </a>
     </div>

@@ -54,7 +54,7 @@ export function ContactPage() {
           className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-600/25 hover:bg-[#20bd5a] transition"
         >
           <FaWhatsapp className="h-4 w-4" />
-          WhatsApp Support ({getWhatsAppSupport().display})
+          WhatsApp Support
         </a>
       </div>
 
